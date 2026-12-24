@@ -1,0 +1,16 @@
+{
+ "name":"中小M&A検定 ○×演習 全90問",
+ "short_name":"M&A 90問",
+ "id":"./",
+ "scope":"./",
+ "start_url":"./",
+ "lang":"ja",
+ "display":"standalone",
+ "background_color":"#f2f5fa",
+ "theme_color":"#254fc7",
+ "icons":[
+  {"src":"icons/icon-192.png","type":"image/png","sizes":"192x192"},
+  {"src":"icons/icon-512.png","type":"image/png","sizes":"512x512"},
+  {"src":"icons/maskable-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+ ]
+}

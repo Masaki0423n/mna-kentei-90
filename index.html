@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#182338" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="M&amp;A 90問">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<title>中小M&amp;A検定｜○×演習 全90問</title>
+<style>:root{
+ --paper:#fff;--bg:#f2f5fa;--ink:#182c47;--dim:#586b84;--quiet:#64748b;--line:#dce4ee;--muted:#edf2f8;
+ --blue:#254fc7;--blue2:#183da9;--pale:#edf3ff;--emerald:#007b69;--rose:#bc3e51;--mint:#e8f8f3;--pink:#fff0f1;
+ --edgeO:#a2dbcb;--edgeX:#efbdc5;--amber:#885107;--honey:#fff4d9;--shadow:0 4px 16px #203d6810,0 1px 3px #203d6808;
+ font:15px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+ font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%
+}
+@media(prefers-color-scheme:dark){:root{
+ --paper:#182338;--bg:#0f192a;--ink:#eef4ff;--dim:#b3c3da;--quiet:#9baecb;--line:#334461;--muted:#273751;
+ --blue:#9ebaff;--blue2:#c3d4ff;--pale:#233c68;--emerald:#6fdec4;--rose:#ffa0ac;--mint:#113e39;--pink:#452531;
+ --edgeO:#286e62;--edgeX:#824356;--amber:#ffda9c;--honey:#473419;--shadow:0 3px 10px #0002
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+button,select{font:inherit;font-size:14px;font-weight:600;color:inherit;background:transparent;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .13s,border-color .13s,color .13s,transform .13s}
+button:disabled{cursor:default;opacity:.46}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:enabled:active{transform:scale(.976)}
+button svg,#saved svg,.headingIcon{display:block;width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
+.across,.brand,.end,.tools,.actions,nav,.qmeta>div,#saved{display:flex;align-items:center}
+.across,.tools{justify-content:space-between}
+.wrap{width:min(1056px,calc(100% - 72px));margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{height:74px}
+.brand,.end{gap:12px;flex:1}
+#mark{width:38px;height:38px}
+h1{font-size:20px;line-height:1.25;letter-spacing:-.04em;font-weight:720;white-space:nowrap}
+h2{font-size:17px;line-height:1.5}
+h3{font-size:14px}
+nav{height:100%;gap:26px}
+nav button{height:100%;color:var(--dim);position:relative;min-width:82px;font-size:15px}
+nav button[aria-pressed=true]{color:var(--blue)}
+nav button[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;border-radius:3px;background:currentColor}
+.end{justify-content:flex-end}
+#saved{font-size:12px;gap:6px;color:var(--dim)}
+#saved svg{color:var(--emerald);width:17px;height:17px}
+.square{border-radius:9px;min-width:38px;min-height:38px}
+.square svg{width:21px;height:21px}
+#warning{background:var(--honey);color:var(--amber);padding:13px 17px;margin-top:18px;border-radius:10px;font-size:14px}
+.tools{gap:14px;margin:30px 0 21px;min-height:42px}
+.scope{justify-content:flex-start;font-size:18px;gap:11px;min-width:0}
+.scope svg:first-child{color:var(--blue);width:22px;height:22px}
+.scope svg:last-child{width:17px;color:var(--dim)}
+.scope span{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.actions{gap:10px;flex:none}
+.outline,select,.primary,#next,#blank,.dialogbtn{border:1px solid var(--line);border-radius:10px;padding:0 16px;background:var(--paper);min-height:42px}
+#wrongN{padding:1px 7px;font:600 13px/1.5 -apple-system,sans-serif;color:var(--dim);background:var(--muted);border-radius:6px}
+#retry:enabled #wrongN{background:var(--pink);color:var(--rose)}
+#retry:disabled{opacity:.68}
+#mix{color:var(--blue)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 318px;align-items:start;gap:24px}
+#column{min-width:0}
+.sheet,dialog{border:1px solid var(--line);border-radius:21px;background:var(--paper);box-shadow:var(--shadow)}
+#card{padding:30px 36px 17px}
+#aux{margin-bottom:10px;color:var(--dim);font-size:12px}
+#aux button{color:var(--blue);min-height:28px}
+#qNumber{color:var(--blue);font:650 34px/1.15 "Avenir Next",-apple-system,sans-serif;letter-spacing:-.01em}
+#qTotal{font-size:16px;font-weight:600;margin-left:8px;color:var(--quiet);padding-top:8px}
+#originId,.mapHead span,footer,.foot,.sub,.source,.desc{color:var(--quiet);font-size:12px}
+#originId{font-size:13px}
+.tag{background:var(--pale);color:var(--blue);border-radius:6px;margin-top:20px;display:inline-block;font-weight:600;padding:4px 10px;font-size:13px}
+#prompt{font-size:clamp(20px,2.08vw,24px);line-height:1.82;font-weight:500;letter-spacing:.022em;line-break:strict;overflow-wrap:anywhere;min-height:135px;margin:17px 0 27px;outline:0}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#answers button{border:1.5px solid var(--edgeO);background:var(--mint);color:var(--emerald);border-radius:15px;min-height:92px;font-size:19px;gap:12px;position:relative}
+#answers [data-choice=x]{background:var(--pink);color:var(--rose);border-color:var(--edgeX)}
+#answers svg{width:39px;height:39px;stroke-width:2.2}
+kbd{font:600 12px/20px -apple-system,sans-serif;border:1px solid currentColor;border-radius:5px;position:absolute;right:12px;bottom:10px;width:22px;opacity:.77}
+#answers button[aria-pressed=true]{opacity:1;border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+#answers button:disabled kbd{display:none}
+#feedback{margin-top:22px;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+.verdict{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:650;font-size:16px;padding-bottom:8px}
+.verdict .sub{font-weight:500;font-size:13px}.verdict span:first-child{border-radius:7px;padding:4px 12px}
+.ok{color:var(--emerald);background:var(--mint)}
+.bad{color:var(--rose);background:var(--pink)}
+.sign{display:none}
+.source{margin-top:8px}
+.warn,.conversionNote{font-size:13px;color:var(--amber);background:var(--honey);padding:3px 5px;border-radius:4px;margin:0 4px}
+.conversionNote{margin:8px 0;padding:8px}
+#feedback p.sub{border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
+.cardnav{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+#prev,#mini button{color:var(--dim)}
+#mini{margin:10px 7px 0;gap:8px}
+#mini button{font-size:13px}
+#mini svg{width:16px}
+.primary,#next.active,.dialogbtn{background:#2752c9;color:white;border-color:#2752c9}
+#next{background:var(--muted);color:var(--dim);padding:0 19px;border-color:transparent;min-height:44px}
+#progress{padding:24px 23px 20px}
+#progress h2{font-size:16px}
+#percent{font-size:14px;font-weight:620;color:var(--blue)}
+.scale{display:flex;border-radius:9px;overflow:hidden;height:8px;background:var(--muted);margin:17px 0}
+.scale i{background:var(--emerald)}
+.scale i+i{background:var(--rose)}
+.counter{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.counter div+div{border-left:1px solid var(--line)}
+.counter span{display:block;font-size:12px;color:var(--dim)}
+.counter b{display:block;font:650 23px/1.35 "Avenir Next",-apple-system,sans-serif;margin-top:2px}
+.green{color:var(--emerald)}
+.red{color:var(--rose)}
+.mapHead{margin:21px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+#grid button{display:flex;min-height:0;aspect-ratio:1/1;border-radius:5px;background:var(--muted);color:var(--dim);font:550 11px/1 -apple-system,sans-serif}
+#grid button.ok{background:var(--emerald);color:var(--paper)}
+#grid button.bad{background:var(--rose);color:var(--paper)}
+#grid button[aria-current=true]{outline:2px solid var(--blue);outline-offset:1px}
+#grid button:not(.ok,.bad)[aria-current=true]{background:var(--blue);color:var(--paper)}
+#blank{width:100%;font-size:13px;color:var(--blue);background:var(--pale);border:none;margin-top:18px;min-height:38px}
+#blank svg{width:16px}
+footer{margin:23px 0 26px;border-top:1px solid var(--line);padding-top:7px}
+footer button{font-size:12px;color:var(--dim);font-weight:480}
+#finished{text-align:center;padding:20px 0}
+#finished h2{font-size:21px}
+#finished .score{font-size:42px;font-weight:700;color:var(--blue);margin:10px 0}
+#finished .stack{max-width:320px;margin:28px auto 0}
+.stack{display:grid;gap:10px}
+#overview{padding:22px}
+#overview .counter{grid-template-columns:repeat(4,1fr)}
+#overview .sub{text-align:center;margin-top:16px;font-size:13px}
+select{display:block;max-width:100%;min-width:0;padding:0 10px}
+.histfilter{justify-content:flex-start;margin:22px 0 16px;gap:10px}
+.histfilter .primary{margin-left:auto;white-space:nowrap}
+#rows{overflow:hidden}
+#rows .empty{padding:36px;text-align:center;color:var(--dim)}
+details+details{border-top:1px solid var(--line)}
+summary{padding:16px 22px;cursor:pointer;list-style:none;display:grid;grid-template-columns:45px minmax(0,1fr) auto 78px 18px;gap:16px;align-items:center;font-size:14px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none}
+details[open] summary svg{transform:rotate(180deg)}
+summary .excerpt{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+details[open] .excerpt{white-space:normal}
+summary small{color:var(--dim);font-size:13px}
+summary b{border-radius:6px;font-weight:570;font-size:12px;text-align:center;padding:4px}
+.detail{padding:0 22px 20px 83px;font-size:14px;line-height:1.8}
+.detail .log{max-height:156px;overflow:auto;margin:12px 0;background:var(--bg);border-radius:8px}
+.log p{padding:7px 12px;font-size:13px}
+.log p+p{border-top:1px solid var(--line)}
+dialog{width:min(480px,calc(100% - 28px));padding:22px 25px 25px;color:var(--ink);max-height:88dvh;overflow:auto}
+dialog::backdrop{background:#0b193955;backdrop-filter:blur(3px)}
+dialog h2{font-size:18px}
+dialog h3{margin:15px 0 5px}
+#body,#notesWrap{font-size:14px;margin-top:15px;line-height:1.8}
+#body .choices button{width:100%;min-height:44px;justify-content:space-between;text-align:left;border-radius:8px;padding:6px 9px;font-weight:520}
+#body .choices button.current{background:var(--pale);color:var(--blue)}
+#body .choices span{font-size:12px;white-space:nowrap;color:var(--dim)}
+#body .actions{justify-content:flex-end;margin-top:20px}
+#body .desc{margin:10px 0 15px}
+#body .destructive{color:var(--rose)}
+#notes h2,#notes .back{display:none}
+#notesWrap .foot{margin-top:20px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;max-width:92vw;width:max-content;padding:10px 18px;background:var(--ink);color:var(--paper);border-radius:12px;box-shadow:var(--shadow);font-size:14px;z-index:3;pointer-events:none}
+@media(hover:hover){
+ button:enabled:is(.outline,.square):hover,summary:hover,#body .choices button:enabled:hover{background:var(--muted)}
+ #answers button:enabled:hover{border-color:currentColor;transform:translateY(-2px);box-shadow:var(--shadow)}
+ #grid button:hover{outline:2px solid var(--blue);outline-offset:0}
+ #mini button:hover,#prev:enabled:hover,footer button:hover,nav button:hover,.scope:hover{color:var(--blue)}
+ .primary:enabled:hover,.dialogbtn:enabled:hover,#next.active:hover{background:#183fae}
+ #next:not(.active):hover,#blank:enabled:hover{color:var(--blue2);background:var(--pale)}
+}
+@media(max-width:990px){
+ .wrap{width:calc(100% - 40px)}.layout{gap:16px;grid-template-columns:minmax(0,1fr) 290px}
+ #progress{padding:21px 17px}#grid{gap:4px}#card{padding:23px 24px 16px}
+ #answers button{min-height:84px}#answers{gap:12px}kbd{display:none}
+}
+@media(max-width:820px){
+ .wrap{max-width:670px}.layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ #progress{padding:20px 23px}.mapHead{margin:16px 0 12px;padding-top:12px}
+ #progress .counter b{font-size:20px;display:inline-block;margin:0 0 0 7px}
+ #progress .counter span{display:inline}
+ .scale{margin:12px 0}#grid{gap:6px}#grid button{font-size:13px;max-height:37px;aspect-ratio:auto;height:34px}
+ .brand{flex:auto}.end{flex:none;margin-left:20px}#saved{display:none}
+ .tools{margin:21px 0 16px}#prompt{min-height:120px}nav{gap:20px}
+}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 28px)}
+ header .wrap{height:60px}#mark{width:30px;height:30px}.brand{gap:8px}
+ h1{font-size:16px}nav{gap:13px}nav button{min-width:0;font-size:13px}
+ nav button svg{display:none}.end{margin-left:7px}.square{min-width:32px}
+ .tools{flex-wrap:wrap;gap:9px;margin:15px 0 13px}
+ #quiz .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .scope{font-size:15px;gap:5px}.scope svg:first-child{display:none}.scope svg:last-child{width:13px}
+ .actions{gap:6px}.outline,select,.primary,.dialogbtn{font-size:13px;padding:0 10px;gap:5px}
+ .actions .outline{font-size:12px;min-height:39px;padding:0 8px}
+ #retry svg{display:none}#mix svg{width:16px}#wrongN{padding:0 5px;font-size:12px}
+ .sheet{border-radius:16px}#card{padding:19px 18px 12px}#qNumber{font-size:27px}#qTotal{font-size:14px}
+ #originId{font-size:12px}.tag{margin-top:14px;font-size:12px}#prompt{font-size:18px;min-height:98px;margin:14px 0 21px;line-height:1.75}
+ #answers{gap:10px}#answers button{font-size:16px;min-height:70px;gap:7px;border-radius:12px}
+ #answers svg{width:31px;height:31px}.cardnav{margin-top:19px;padding-top:12px}#next{padding:0 14px}
+ #feedback{font-size:15px}#mini{margin:4px 5px 0}#mini button{font-size:12px;gap:5px}
+ #progress{padding:17px 15px}#grid{gap:5px}#grid button{font-size:11.5px;height:30px}
+ #overview{padding:17px 6px}#overview .counter b{font-size:19px}#overview .sub{font-size:12px}
+ .histfilter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.histfilter .primary{grid-column:1/-1;width:100%}
+ summary{grid-template-columns:34px minmax(0,1fr) 70px 15px;gap:6px 8px;font-size:13px;padding:13px 12px}
+ summary small{grid-row:2;grid-column:2/4;font-size:12px}summary b{grid-column:3}summary svg{grid-column:4}
+ .detail{padding:0 14px 18px}dialog{padding:16px 18px 20px}
+ footer{margin-top:18px;font-size:11px}footer button{font-size:11px}
+}
+@media(max-width:380px){
+ .wrap{width:calc(100% - 20px)}.brand{gap:5px}h1{font-size:14px}nav{gap:9px}nav button{font-size:12px}
+ #mark{width:25px;height:25px}.end{margin-left:3px}#mix svg{display:none}
+ #quiz .actions .outline{padding:0 6px;font-size:11.5px}.scope{font-size:14px}
+ #card{padding:17px 14px 12px}#grid{gap:4px}#grid button{height:26px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@page{size:A4;margin:15mm}
+@media print{header,.tools,footer,#mini,#progress,.cardnav,#toast{display:none!important}.wrap{width:100%}.layout{display:block}.sheet{box-shadow:none;border:none}#card{padding:0}body{background:white;color:black}}
+:root{font-size:16px}
+body{padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+header{padding-top:env(safe-area-inset-top)}
+button,summary,select{touch-action:manipulation}
+#mobileSave{display:none}
+#toast{bottom:calc(16px + env(safe-area-inset-bottom))}
+#grid button{font-size:12px}
+#aux{gap:5px}
+dialog{max-height:85vh;max-height:85dvh;overscroll-behavior:contain}
+#feedback,.detail,#body,#notesWrap{font-size:16px}
+#body .choices button{font-size:15px}
+#body p+p{margin-top:9px}
+select{appearance:none;-webkit-appearance:none;padding-inline-end:27px;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 15px) 51%,calc(100% - 10px) 51%;background-size:5px 5px;background-repeat:no-repeat}
+@media(max-width:820px){
+ #mobileSave{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--dim)}
+ #mobileSave svg{width:15px;height:15px;fill:none;stroke:var(--emerald);stroke-width:1.9;stroke-linejoin:round}
+ .context{gap:12px}#aux span{display:none}
+ #answers button{min-height:74px}
+ #answers svg{height:33px;width:33px}
+ #quiz .tools{margin-top:12px;margin-bottom:12px}
+ #quiz .tools .actions .outline{font-size:14px;min-height:44px;padding:0 9px}
+ #grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+ #grid button{font-size:13px;height:38px;min-height:36px}
+ .square,button#blank,#mini button,button#prev,button#scope{min-height:44px}
+ .square{min-width:38px}
+ nav button,#mini button,.scope,button#prev,button#next{font-size:14px}
+ #mini{margin-inline:0}#mini button{gap:4px}
+ #prompt{font-size:19px;margin-top:12px;min-height:99px;margin-bottom:17px}
+ #body .desc{font-size:13px}
+ #scopeLabel{min-width:0}
+ select{font-size:16px;text-overflow:ellipsis}
+ .log p{font-size:14px}.cardnav{margin-top:17px}
+ #notesButton{font-size:13px}footer{font-size:12px}
+}
+@media(max-width:390px){
+ #mix svg{display:none}
+ #quiz .tools .actions .outline{padding:0 8px;font-size:13px}
+ #grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+ #prompt{font-size:18px}
+ .scope{gap:3px}
+}
+@media(max-width:355px){
+ #mini button{font-size:13px}
+ .brand{gap:5px}h1{font-size:14px}
+ nav button{font-size:13px}
+ #quiz .tools .actions .outline{padding:0 6px;font-size:12px}
+ #grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #mobileSave svg{display:none}
+ .context{gap:7px}
+}
+@media(max-width:600px){
+  .histfilter{grid-template-columns:1fr;gap:8px}
+  .histfilter select{width:100%;min-height:44px}
+  details[open] summary{grid-template-columns:42px minmax(0,1fr) auto 20px}
+  details[open] .excerpt{grid-row:2;grid-column:1/-1;font-size:16px;line-height:1.7}
+  details[open] summary small{grid-row:3;grid-column:1/-1}
+  details[open] summary b,details[open] summary svg{grid-row:1}
+  summary{-webkit-tap-highlight-color:transparent}
+  #overview .sub{font-size:13px;text-wrap:balance;line-height:1.7}
+  #overview .sub span{display:inline-block}
+}
+</style>
+</head><body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 3v17h17M9 15v-4m5 4V5m5 10V8"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><path stroke-width="4" d="M4.5 12h.1m7.4 0h.1m7.4 0h.1"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-3.5m4-5Q16 6 18 6h3m-3-3 3 3-3 3"/></symbol>
+<symbol id="layer" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="redo" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m13 5 7 7-7 7M20 12H4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="storage" viewBox="0 0 24 24"><path d="M8 3h8l5 5v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM8 3v5h7V3m-7 12 3 3 5-6"/></symbol>
+<symbol id="o" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 1.5 7M12 7v5l3 2"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3m0 1c6-5 8 4 15 0v11c-7 4-9-5-15 0"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+</defs></svg>
+<header><div class="wrap across">
+<div class="brand">
+<svg id="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+<rect width="64" height="64" rx="17" fill="#224ac3"/>
+<path fill="none" stroke="#fff" stroke-width="5.5" d="M35 32a12 12 0 1 1-24 0 12 12 0 1 1 24 0"/>
+<path stroke="#7af3dd" stroke-width="5.5" stroke-linecap="round" d="M32 21.5 52 42.5M52 21.5 32 42.5"/>
+</svg>
+<h1>中小M&amp;A検定</h1></div>
+<nav aria-label="メイン"><button id="practice" aria-pressed="true"><svg><use href="#book"/></svg>演習</button><button id="history" aria-pressed="false"><svg><use href="#chart"/></svg>学習記録</button></nav>
+<div class="end"><span id="saved" role="status"></span><button id="options" class="square" title="設定・バックアップ" aria-label="設定・バックアップ"><svg><use href="#more"/></svg></button></div>
+</div></header>
+<noscript>演習にはJavaScriptが必要です。SafariかChromeでJavaScriptを有効にしてください。</noscript>
+<main class="wrap">
+<div role="alert" id="warning" hidden></div>
+<section id="quiz" aria-label="演習">
+<div class="tools">
+<button id="scope" class="scope"><svg><use href="#layer"/></svg><span id="scopeLabel">全90問</span><svg><use href="#chevron"/></svg></button>
+<div class="actions"><button id="retry" class="outline"><svg><use href="#redo"/></svg><span>間違いを復習</span><span id="wrongN">0</span></button>
+<button id="mix" class="outline"><svg><use href="#shuffle"/></svg>シャッフル</button></div>
+</div>
+<div class="layout">
+<div id="column">
+<div id="aux" hidden class="across"><button id="goHome">全90問の続きへ</button><span>別の演習中</span></div>
+<article class="sheet" id="card">
+<div id="exercise">
+<div class="qmeta across"><div><span id="qNumber"></span><span id="qTotal"></span></div><div class="context"><span id="mobileSave" aria-hidden="true"></span><span id="originId"></span></div></div>
+<div class="tag" id="category"></div>
+<h2 id="prompt" tabindex="-1" aria-live="polite"></h2>
+<div id="answers" role="group" aria-label="回答">
+<button data-choice="o"><svg><use href="#o"/></svg>正しい<kbd>O</kbd></button>
+<button data-choice="x"><svg><use href="#x"/></svg>誤り<kbd>X</kbd></button>
+</div>
+<div id="feedback" hidden role="status"></div>
+<div class="cardnav across"><button id="prev">前の問題</button><button id="next"></button></div>
+</div>
+<div id="finished" hidden></div>
+</article>
+<div id="mini" class="across"><button id="restart"><svg><use href="#redo"/></svg>もう一度解く</button><button id="order"><svg><use href="#list"/></svg>元の番号順にする</button></div>
+</div>
+<aside class="sheet" id="progress">
+<div class="across"><h2>今回の進み具合</h2><span id="percent"></span></div>
+<div class="scale" aria-hidden="true"><i></i><i></i></div>
+<div class="counter"></div>
+<div class="mapHead across"><h3>問題一覧</h3><span>出題順</span></div>
+<div id="grid" role="group" aria-label="問題に移動"></div>
+<button id="blank">次の未回答へ</button>
+</aside>
+</div>
+</section>
+<section id="records" hidden>
+<div class="tools"><h2>学習記録</h2><button id="back" class="outline">演習へ戻る</button></div>
+<div class="sheet" id="overview"></div>
+<div class="tools histfilter"><select id="filter" aria-label="履歴の絞り込み"></select><select id="subject" aria-label="分野を選択"></select><button id="useFilter" class="primary">絞り込んで解く</button></div>
+<div id="rows" class="sheet"></div>
+</section>
+<footer class="across"><span id="offline" role="status">○×演習　全90問</span><button id="notesButton">原資料の要確認一覧</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+<div class="across"><h2 id="dialogTitle"></h2><button id="close" aria-label="閉じる" class="square"><svg><use href="#x"/></svg></button></div>
+<div id="body"></div><div id="notesWrap" hidden><section id="notes"><h2>原資料の要確認一覧</h2><div class="intro"><div class="note"><h3>株式譲渡の補償の上限</h3><p>模試の解説は「本譲渡価額の○%」ですが、手元のガイドライン第3版（令和6年9月版）の参考資料では「合計損害額○○円」で、合いません。</p></div><div class="note"><h3>業界内での情報共有の仕組み</h3><p>模試の解説にある「株式譲渡契約書サンプルの、業界内での情報共有の仕組みの運営主体への開示の例外」は、手元の参考資料7（4）には見当たりませんでした。</p></div><div class="note"><h3>非上場株式の譲渡損失</h3><p>国税庁タックスアンサーは「令和8年4月1日現在法令等」の表示です。試験の基準日（3月31日）でも同じか、念のため確認してください。</p></div><div class="note"><h3>簡易計算ツール</h3><p>問題文では「実装予定」ですが、現在は公開されています。対象（黒字企業の株式譲渡だけ）と表示のしかたは公式サイトと一致しています。</p></div><div class="note"><h3>ドリルの解説による論点</h3><p>価格調整条項、財務DDと事業計画、調整後純資産、資金繰り予定表、正規の簿記の3要件、取得原価、ファイブフォース、ネットデットは、ドリル（whyme）の解説をもとにしています。公式の原文とは照らし合わせていません。</p></div><div class="note"><h3>税の条文</h3><p>受取配当等の益金不算入と退職所得は、e-Govの条文（令和8年1月1日施行時点）で確かめています。基準日までの改正が反映されていない可能性があります。</p></div><div class="note"><h3>土地売買の登録免許税の軽減</h3><p>土地の売買の軽減（1000分の15）は、令和8年3月31日まででしたが、その後延長されています。試験での扱いは要確認です。</p></div><div class="note"><h3>補助金</h3><p>廃業・再チャレンジ枠の要件は、公募回ごとに変わることがあります。</p></div></div><a class="back" href="#top">目次へ戻る</a></section><p class="foot">中小M&amp;A検定　○×演習（全90問）</p></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<input hidden id="upload" type="file" accept=".json,application/json">
+<script type="application/json" id="bank">[{"id": "q1", "group": "s1", "groupTitle": "1. M&Aの流れ・手続き（10問）", "question": "意向表明書は、譲り渡し側（売り手）が譲り受け側（買い手）に出す文書で、原則として法的な拘束力がある。", "origin": "原資料　問1", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>意向表明書は、買い手が売り手に出す一方的な意思表示。原則として拘束力はない。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 第1章\u003c/p>"}, {"id": "q2", "group": "s1", "groupTitle": "1. M&Aの流れ・手続き（10問）", "question": "ふつうの順番は、意向表明書の提出 → 基本合意 → DD → 最終契約である。", "origin": "原資料　問2", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>頭文字で「い・き・で・さい」。DDは基本合意のあとが一般的。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 第1章\u003c/p>"}, {"id": "q3", "group": "s1", "groupTitle": "1. M&Aの流れ・手続き（10問）", "question": "基本合意書は、すべての条項に法的な拘束力があるのが通常である。", "origin": "原資料　問3", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>基本合意は多くが拘束力なし。ただし独占交渉と秘密保持の条項は、拘束力ありが多い。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 第1章\u003c/p>"}, {"id": "q4", "group": "s1", "groupTitle": "1. M&Aの流れ・手続き（10問）", "question": "価格調整条項は、基本合意を結ぶときに設定し、適用するかどうかは直近の決算書の純資産で判断する。", "origin": "原資料　問4", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>設定は「最終契約内容の交渉時」、判断は「クロージング数日前のキャッシュ」。\u003cspan class=\"warn\">要確認\u003c/span>ドリルの解説による。\u003c/p>\u003cp class=\"source\">出典：M&amp;A検定ドリルの解説、スキルマップ\u003c/p>"}, {"id": "q5", "group": "s1", "groupTitle": "1. M&Aの流れ・手続き（10問）", "question": "経営者保証に関するガイドラインは、会社に「法人と経営者の区分・分離」「財務基盤の強化」「経営の透明性確保」の3つの取組を求めている。", "origin": "原資料　問5", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>「借入をすべて返済すること」ではない。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 p.47\u003c/p>"}, {"id": "q6", "group": "s1", "groupTitle": "1. M&Aの流れ・手続き（10問）", "question": "後継者人材バンクは、後継者不在の事業者と、M&amp;Aで事業拡大をめざす既存の事業会社をつなぐ仕組みである。", "origin": "原資料　問6", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>つなぐ相手は創業希望者（事業を営んでいない個人）。既存の事業者とつなぐのは日本公庫の「事業承継マッチング支援」。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版、参考資料5\u003c/p>"}, {"id": "q7", "group": "s1", "groupTitle": "1. M&Aの流れ・手続き（10問）", "question": "事業承継・M&amp;A補助金の廃業・再チャレンジ枠では、単独申請（再チャレンジ申請）でも、一部の事業だけの廃止で対象になる。", "origin": "原資料　問7", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>単独申請は、補助事業期間内に会社自体の廃業（解散・清算）を終える必要がある。一部の廃業は併用申請のとき。\u003c/p>\u003cp class=\"source\">出典：廃業・再チャレンジ枠 公募要領（補助金は公募回ごとに変わることがある）\u003cspan class=\"warn\">要確認\u003c/span>\u003c/p>"}, {"id": "q8", "group": "s1", "groupTitle": "1. M&Aの流れ・手続き（10問）", "question": "中小企業診断士は、中小企業支援法にもとづき、経済産業大臣が登録する。", "origin": "原資料　問8", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp class=\"source\">出典：ガイドライン第3版 p.123〜125、中小企業支援法11条\u003c/p>"}, {"id": "q9", "group": "s1", "groupTitle": "1. M&Aの流れ・手続き（10問）", "question": "税理士業務には、DDやバリュエーションが直接的に含まれている。", "origin": "原資料　問9", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>税理士業務は、税務代理・税務書類の作成・税務相談の3つ。財務DDやバリュエーションは、主に公認会計士の役割。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 p.123〜125\u003c/p>"}, {"id": "q10", "group": "s1", "groupTitle": "1. M&Aの流れ・手続き（10問）", "question": "経営承継円滑化法施行令で中小企業の範囲が広がる業種の従業員の基準は、ゴム製品製造業900人以下、ソフトウェア業等300人以下、旅館業200人以下である。", "origin": "原資料　問10", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>範囲の拡大は中小企業基本法ではなく、経営承継円滑化法の施行令などで決まっている。\u003c/p>\u003cp class=\"source\">出典：経営承継円滑化法施行令1条\u003c/p>"}, {"id": "q11", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "株式価値の簡易計算ツールは、赤字企業の株式譲渡や事業譲渡も算定の対象としている。", "origin": "原資料　問11", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>対象は黒字企業の株式譲渡だけ。結果は第一四分位〜第三四分位の幅で参考値として出す。\u003cspan class=\"warn\">要確認\u003c/span>問題文では「実装予定」だが、現在は公開済み。\u003c/p>\u003cp class=\"source\">出典：M&amp;A支援機関登録制度「株式価値の簡易計算」\u003c/p>"}, {"id": "q12", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "正規の簿記の原則の3つの要件は、網羅性・立証性・秩序性である。", "origin": "原資料　問12", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>継続性は入らない。\u003cspan class=\"warn\">要確認\u003c/span>ドリルの解説による。\u003c/p>\u003cp class=\"source\">出典：M&amp;A検定ドリルの解説\u003c/p>"}, {"id": "q13", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "原価計算基準の形態別分類では、製造原価要素を材料費・労務費・直接費の3つに分ける。", "origin": "原資料　問13", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>形態別分類は材料費・労務費・経費。直接費・間接費は「製品との関連」による分類。\u003c/p>\u003cp class=\"source\">出典：原価計算基準 八\u003c/p>"}, {"id": "q14", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "製造原価要素は、製品との関連では直接費と間接費に、操業度との関連では固定費と変動費に分ける。", "origin": "原資料　問14", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>「形は材・労・経」。\u003c/p>\u003cp class=\"source\">出典：原価計算基準 八\u003c/p>"}, {"id": "q15", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "工場の機械の減価償却費は労務費に入り、工場従業員の退職給付引当金繰入額は経費に入る。", "origin": "原資料　問15", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>逆。機械の減価償却費は経費、退職給付引当金繰入額は労務費。\u003c/p>\u003cp class=\"source\">出典：原価計算基準 八\u003c/p>"}, {"id": "q16", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "借入金の元金返済は費用ではないので、手元のお金（現預金）の増減を計算するときは考えなくてよい。", "origin": "原資料　問16", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>費用ではなくてもお金は出ていくので引く。減価償却費は費用だがお金は出ないので足す。\u003c/p>\u003cp class=\"source\">出典：M&amp;A検定ドリルの解説\u003c/p>"}, {"id": "q17", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "企業結合の取得原価には、外部アドバイザーへの報酬・手数料も含める。", "origin": "原資料　問17", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>取得関連費用は取得原価に含めず、その事業年度の費用にする。\u003cspan class=\"warn\">要確認\u003c/span>ドリルの解説による。\u003c/p>\u003cp class=\"source\">出典：M&amp;A検定ドリルの解説、企業結合会計基準\u003c/p>"}, {"id": "q18", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "段階取得の場合、連結財務諸表では、支配を得た日の時価で取得原価を計算し直し、それまでの原価の合計との差額を段階取得に係る損益とする。", "origin": "原資料　問18", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>個別財務諸表では、取引ごとの原価の合計額。\u003c/p>\u003cp class=\"source\">出典：M&amp;A検定ドリルの解説\u003c/p>"}, {"id": "q19", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "連結キャッシュ・フロー計算書では、子会社株式の取得や事業の譲受けによる支出を、営業活動によるキャッシュ・フローに記載する。", "origin": "原資料　問19", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>どちらも投資活動によるキャッシュ・フローに、独立の項目として記載する。\u003c/p>\u003cp class=\"source\">出典：連結キャッシュ・フロー計算書等の作成基準 第二の二\u003c/p>"}, {"id": "q20", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "ネットデットは、有利子負債から現金預金などの非事業資産を差し引いて計算し、売掛金などの運転資本は差し引かない。", "origin": "原資料　問20", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>非事業資産のほうが多いときは「ネットキャッシュ」と呼ぶ。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 参考資料2\u003c/p>"}, {"id": "q21", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "財務DDで見つかった、定量化できない検出事項は、表明保証や最終契約等で調整せず、事業計画に反映する。", "origin": "原資料　問21", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>定量化できないものは表明保証や最終契約等で調整する。定量化でき影響が大きいものは事業計画へ。\u003cspan class=\"warn\">要確認\u003c/span>ドリルの解説による。\u003c/p>\u003cp class=\"source\">出典：M&amp;A検定ドリルの解説\u003c/p>"}, {"id": "q22", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "調整後純資産を出すとき、簿外債務にも、含み損と同じように（1−実効税率）を掛けて差し引く。", "origin": "原資料　問22", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>含み益・含み損は（1−実効税率）を掛ける。簿外債務は税効果を考えずに全額を差し引く（問題の条件）。\u003cspan class=\"warn\">要確認\u003c/span>ドリルの解説による。\u003c/p>\u003cp class=\"source\">出典：M&amp;A検定ドリルの解説\u003c/p>"}, {"id": "q23", "group": "s2", "groupTitle": "2. 財務・会計・バリュエーション（13問）", "question": "ファイブフォース分析の要素には、「自社の強み」が含まれる。", "origin": "原資料　問23", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>「自社の強み」はSWOT分析。ファイブフォースは、新規参入の脅威・業界内の競合・売り手の交渉力・買い手の交渉力・代替品の脅威。\u003c/p>\u003cp class=\"source\">出典：M&amp;A検定ドリルの解説、スキルマップ\u003c/p>"}, {"id": "q24", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "法人税法で、資産の販売による収益は、原則として目的物の引渡しの日の属する事業年度に計上する。", "origin": "原資料　問24", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>お金を受け取った日ではない。役務の提供は、その提供の日。\u003c/p>\u003cp class=\"source\">出典：法人税法22条2項・22条の2\u003c/p>"}, {"id": "q25", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "法人税法上、償却費以外の費用は、期末までに支払いが済んだものだけが、その事業年度の損金になる。", "origin": "原資料　問25", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>基準は支払いではなく「債務の確定」。\u003c/p>\u003cp class=\"source\">出典：法人税法22条3項\u003c/p>"}, {"id": "q26", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "合併や分割で資産・負債を移すときは、法人税法上、原則として帳簿価額で引き継いだものとされる。", "origin": "原資料　問26", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>原則は時価による譲渡。帳簿価額で引き継ぐのは適格合併・適格分割のとき。\u003c/p>\u003cp class=\"source\">出典：法人税法62条・62条の2\u003c/p>"}, {"id": "q27", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "非適格合併による資産・負債の譲渡損益は、被合併法人（消える側）の最後事業年度に計上する。", "origin": "原資料　問27", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>最後事業年度は、合併の日の前日の属する事業年度。合併法人（残る側）ではない。\u003c/p>\u003cp class=\"source\">出典：法人税法62条2項\u003c/p>"}, {"id": "q28", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "資本金1億円以下の会社なら、資本金5億円以上の大法人に100%支配されていても、軽減税率は使える。", "origin": "原資料　問28", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>大法人の100%子会社は中小法人から外れ、軽減税率は使えない。繰越欠損金の控除も所得の50%まで。\u003c/p>\u003cp class=\"source\">出典：法人税法66条5項・57条11項\u003c/p>"}, {"id": "q29", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "グループ通算制度では、通算グループに資本金1億円超の法人があっても、資本金1億円以下の法人は軽減税率を使える。", "origin": "原資料　問29", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>1社でもあれば、グループの全社が大通算法人になり、軽減税率は使えない。\u003c/p>\u003cp class=\"source\">出典：法人税法66条6項\u003c/p>"}, {"id": "q30", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "繰越欠損金を控除するには、欠損が出た年度に青色申告をし、その後も続けて確定申告をし、帳簿を保存していることが必要である。", "origin": "原資料　問30", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>帳簿の保存だけでは足りない。\u003c/p>\u003cp class=\"source\">出典：法人税法57条10項・58条\u003c/p>"}, {"id": "q31", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "保有割合が5%以下の非支配目的株式等から受け取る配当等は、その50%が益金不算入になる。", "origin": "原資料　問31", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>5%以下は20%。50%は「5%超〜3分の1以下」のその他の株式等。完全子法人株式等は全額、関連法人株式等（3分の1超）は負債利子相当額を引いた残りが全額。\u003cspan class=\"warn\">要確認\u003c/span>令和8年1月1日時点の条文で確認。\u003c/p>\u003cp class=\"source\">出典：法人税法23条\u003c/p>"}, {"id": "q32", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "完全子法人株式等とは、配当等の計算期間を通じて完全支配関係がある株式のことである。", "origin": "原資料　問32", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>この配当等は全額が益金不算入。\u003c/p>\u003cp class=\"source\">出典：法人税法23条\u003c/p>"}, {"id": "q33", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "非上場株式（一般株式等）の譲渡で控除しきれなかった損失は、同じ年の給与所得と損益通算できる。", "origin": "原資料　問33", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>同じ年のほかの一般株式等の譲渡益とだけ相殺できる。3年間の繰越控除もない（エンジェル税制は別）。\u003cspan class=\"warn\">要確認\u003c/span>国税庁の解説は令和8年4月1日現在の表示。\u003c/p>\u003cp class=\"source\">出典：国税庁タックスアンサーNo.1465、租税特別措置法37条の10\u003c/p>"}, {"id": "q34", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "退職所得控除の計算では、勤続年数の1年未満の端数は切り上げる。勤続20年以下の控除額は40万円×年数（最低80万円）である。", "origin": "原資料　問34", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>20年超は800万円＋70万円×（年数−20）。\u003c/p>\u003cp class=\"source\">出典：所得税法30条\u003c/p>"}, {"id": "q35", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "役員等としての勤続年数が5年以下の人の退職手当等（特定役員退職手当等）でも、控除した残りの2分の1を退職所得とする。", "origin": "原資料　問35", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>特定役員退職手当等は2分の1にしない（退職金−控除のまま）。\u003cspan class=\"warn\">要確認\u003c/span>令和8年1月1日時点の条文で確認。\u003c/p>\u003cp class=\"source\">出典：所得税法30条2項、同施行令69条2項\u003c/p>"}, {"id": "q36", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "事業譲渡で譲り渡す「のれん（営業権）」は、土地と同じく消費税がかからない。", "origin": "原資料　問36", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>のれんは課税。非課税は土地と、売掛金などの金銭債権。\u003c/p>\u003cp class=\"source\">出典：国税庁 質疑応答事例「営業の譲渡をした場合の対価の額」\u003c/p>"}, {"id": "q37", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "不動産の所有権移転の登録免許税は、合併では1000分の4、会社分割では1000分の20である。", "origin": "原資料　問37", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>「合併は4、分割と売買は20」。不動産取得税では一定の分割は非課税なので混ぜない。\u003cspan class=\"warn\">要確認\u003c/span>土地売買の軽減（1000分の15）は期限が延長されている。\u003c/p>\u003cp class=\"source\">出典：登録免許税法 別表第一\u003c/p>"}, {"id": "q38", "group": "s3", "groupTitle": "3. 税務（15問）", "question": "税務署が贈与税の更正・決定をできる期間は、原則として申告期限から5年である。", "origin": "原資料　問38", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>贈与税は原則6年、偽りその他不正の行為で税を免れた場合は7年。一般の国税（相続税など）は原則5年。\u003c/p>\u003cp class=\"source\">出典：相続税法37条\u003c/p>"}, {"id": "q39", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "就業規則を作ったり変えたりするときは、過半数労働組合または過半数代表者の同意を得なければならない。", "origin": "原資料　問39", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>必要なのは「意見を聴くこと」で、同意ではない。不利益変更は、変更後の就業規則の周知と変更の合理性が要件。\u003c/p>\u003cp class=\"source\">出典：労基法90条、労働契約法10条\u003c/p>"}, {"id": "q40", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "不法行為による損害賠償請求権は、被害者が損害と加害者を知った時から3年、または不法行為の時から20年で時効になる。", "origin": "原資料　問40", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>昔の「1年」と混ぜない。生命・身体を害するときは、知った時から5年。\u003c/p>\u003cp class=\"source\">出典：民法724条・724条の2\u003c/p>"}, {"id": "q41", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "債権（一般）の消滅時効は、権利を行使できると知った時から3年、または行使できる時から10年である。", "origin": "原資料　問41", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>債権（一般）は、知った時から5年、または行使できる時から10年。「不法は3・20、債権は5・10」。\u003c/p>\u003cp class=\"source\">出典：民法166条1項\u003c/p>"}, {"id": "q42", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "契約不適合の通知は、不適合を知った時から1年以内にする。", "origin": "原資料　問42", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp class=\"source\">出典：民法566条\u003c/p>"}, {"id": "q43", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "吸収合併の無効は、効力が生じた日から6か月以内に、訴えによってのみ主張できる。", "origin": "原資料　問43", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>新設合併・吸収分割も6か月。\u003c/p>\u003cp class=\"source\">出典：会社法828条\u003c/p>"}, {"id": "q44", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "会社である債務者の破産手続の開始原因は支払不能に限られ、債務超過は開始原因にならない。", "origin": "原資料　問44", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>法人は、支払不能または債務超過が開始原因。支払を停止したときは、支払不能と推定する。\u003c/p>\u003cp class=\"source\">出典：破産法15条2項・16条1項\u003c/p>"}, {"id": "q45", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "民事再生手続は、破産手続開始の原因となる事実の生じるおそれがある段階で申し立てることができる。", "origin": "原資料　問45", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>再生手続が始まったあとも、再生債務者は業務を続け、財産を管理・処分できる。\u003c/p>\u003cp class=\"source\">出典：民事再生法21条1項・38条1項\u003c/p>"}, {"id": "q46", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "外為法の対内直接投資等の事前届出は、公正取引委員会に行い、受理から2週間は取得できない。", "origin": "原資料　問46", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>届出先は財務大臣及び事業所管大臣。受理から30日待つ（短縮できる）。審査で延長しても最長4か月。\u003c/p>\u003cp class=\"source\">出典：外為法27条\u003c/p>"}, {"id": "q47", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "独禁法の株式取得の届出は公正取引委員会に行い、取得側の国内売上高200億円超、発行会社50億円超、議決権20%または50%超が基準で、受理から30日待つ。", "origin": "原資料　問47", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>「2525（にこにこ）」＝200億・50億・20%・50%。\u003c/p>\u003cp class=\"source\">出典：独禁法10条・15条、施行令16条・18条\u003c/p>"}, {"id": "q48", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "売上高が独占禁止法の合併の届出基準を下回っていれば、競争を実質的に制限することとなる合併であっても禁止されない。", "origin": "原資料　問48", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>競争を実質的に制限する合併などの禁止（実体規制）は、会社の規模に関係なく適用される。\u003c/p>\u003cp class=\"source\">出典：独禁法15条1項、10条1項\u003c/p>"}, {"id": "q49", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "株式譲渡によって株主が変わると、対象会社の顧客の個人データが新しい株主に第三者提供されたことになるので、本人の同意が必要である。", "origin": "原資料　問49", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>株式譲渡は株主が変わるだけで、データは会社が持ったまま。同意は要らない。事業の承継に伴う提供も第三者にあたらないが、承継前の利用目的を超えて扱うときは同意が要る。\u003c/p>\u003cp class=\"source\">出典：個人情報保護法18条2項・27条5項2号\u003c/p>"}, {"id": "q50", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "連結計算書類を作らなければならないのは、大会社（資本金5億円以上または負債200億円以上）で、かつ有価証券報告書を提出している会社である。", "origin": "原資料　問50", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>会計監査人を置いている会社は、義務がなくても作ることができる。\u003c/p>\u003cp class=\"source\">出典：会社法2条6号・444条\u003c/p>"}, {"id": "q51", "group": "s4", "groupTitle": "4. 法務・労務・独禁法・外為法（13問）", "question": "会社分割では、事業とともに移る従業員の雇用契約は、従業員一人ひとりの同意がなければ移らない。", "origin": "原資料　問51", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>会社分割では、承継法にもとづき、分割契約等に定めがあれば従業員の同意なしで移る。事業譲渡では、従業員の同意を取って一人ずつ移す。\u003c/p>\u003cp class=\"source\">出典：労働契約承継法、ガイドライン参考資料1\u003c/p>"}, {"id": "q52", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "仲介契約書サンプルでは、契約の有効期間は締結日から1年間である。", "origin": "原資料　問52", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp class=\"source\">出典：参考資料7（1）第5条\u003c/p>"}, {"id": "q53", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "着手金・中間金は、取引が成立（成就）しなかった場合には、全額が返還される。", "origin": "原資料　問53", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>原則として返さない。例外は、契約を解除したときの清算（全部または一部）だけ。「全額返還」と言い切る文は×。\u003c/p>\u003cp class=\"source\">出典：参考資料7（1）第6条・第7条3項\u003c/p>"}, {"id": "q54", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "着手金は、候補先との当事者面談や秘密保持契約の締結を受けて支払う。依頼者は、取引の実行前なら、いつでも契約を解除できる。", "origin": "原資料　問54", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp class=\"source\">出典：参考資料7（1）\u003c/p>"}, {"id": "q55", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "仲介契約書サンプルの中間金の「基本的な合意」には、基本合意書の締結のほか、意向表明書の差し入れを含むDD前の合意が含まれる。", "origin": "原資料　問55", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>合意文書の名前は問わない。\u003c/p>\u003cp class=\"source\">出典：参考資料7（1）第6条1項2号\u003c/p>"}, {"id": "q56", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "テール条項の対象には、ロングリスト・ショートリストに載せただけ、またはノンネーム・シートを出しただけの候補先も含めてよい。", "origin": "原資料　問56", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>テール条項は、契約が終わったあとに取引が実行された場合の成功報酬を定める条項。対象は、少なくともネームクリアまで進み、紹介された相手に限る。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 p.107\u003c/p>"}, {"id": "q57", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "仲介契約書サンプルのテール条項は、契約終了後2年以内の取引を対象としている。", "origin": "原資料　問57", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>ガイドラインの目安は「最長でも2〜3年以内」。\u003c/p>\u003cp class=\"source\">出典：参考資料7（1）、ガイドライン第3版 p.104〜107\u003c/p>"}, {"id": "q58", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "ネームクリアは、譲り渡し側の同意を取り、候補先と秘密保持契約を結んだうえで行う。", "origin": "原資料　問58", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>ネームクリアで、譲り渡し側の名称を明かし、企業概要書を渡す。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版\u003c/p>"}, {"id": "q59", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "依頼者と候補先との直接交渉を制限する条項は、契約が終わったあとも2年間は効力が続く。", "origin": "原資料　問59", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>直接交渉の制限は、仲介契約・FA契約が終わるまで。終わったあとはテール条項で対応する。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 p.41、p.104〜107\u003c/p>"}, {"id": "q60", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "専任条項の契約期間の目安は、最長でも6か月〜1年以内とされている。", "origin": "原資料　問60", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>短い順に「直接交渉の制限（終わるまで）→ 専任（半年〜1年）→ テール（2〜3年）」。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 p.104〜107\u003c/p>"}, {"id": "q61", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "仲介契約書サンプルでは、秘密保持の義務は、契約の有効期間が満了すると同時に終わる。", "origin": "原資料　問61", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>別段の定めがない限り、満了したあと3年間続く（秘密保持契約書サンプルも同じ）。\u003c/p>\u003cp class=\"source\">出典：参考資料7（1）第4条4項、（2）第1条4項\u003c/p>"}, {"id": "q62", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "秘密保持契約書サンプルの有効期間は契約締結日から2年間で、満了までにどちらからも解約の申出がなければ、1年ずつ延長される。", "origin": "原資料　問62", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>仲介契約書サンプルは1年間、満了日の1週間前までに申出がなければ1年自動延長。\u003c/p>\u003cp class=\"source\">出典：参考資料7（2）第3条、（1）第5条\u003c/p>"}, {"id": "q63", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "契約書サンプルの秘密保持条項では、事業承継・引継ぎ支援センターへの開示に、相手方の書面による承諾が必要である。", "origin": "原資料　問63", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>サンプルは、例外となる公的機関・団体に「事業承継・引継ぎ支援センターを含む」と書いている。\u003c/p>\u003cp class=\"source\">出典：参考資料7\u003c/p>"}, {"id": "q64", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "秘密保持契約書サンプルでは、法令等に基づき公的機関へ秘密情報を開示するとき、事前の通知が難しい場合は、開示後に通知しなくてもよい。", "origin": "原資料　問64", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>原則は事前に相手方へ通知。法令等で難しいときは、開示後できるだけ早く通知する。\u003c/p>\u003cp class=\"source\">出典：参考資料7（2）\u003c/p>"}, {"id": "q65", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "仲介契約書サンプルの、個人保証の相談のための開示の規定は、譲り渡し側との契約では入れ、譲り受け側との契約では不要とされている。", "origin": "原資料　問65", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>個人保証をするのはふつう譲り渡し側の経営者なので（注記）。\u003c/p>\u003cp class=\"source\">出典：参考資料7（1）第4条2項の注記\u003c/p>"}, {"id": "q66", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "仲介契約書サンプルの、依頼者が自分の払う報酬を候補先に開示することに同意する条項や、利益相反行為の禁止の条項は、FA契約の場合は不要とされている。", "origin": "原資料　問66", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>FAは一方のためだけに働くので、どちらも不要（サンプルの注記）。\u003c/p>\u003cp class=\"source\">出典：参考資料7（1）第4条の2・第8条4項の注記\u003c/p>"}, {"id": "q67", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "仲介者は、譲り渡し側と譲り受け側の両方と契約する。譲り受け側との仲介契約では、利益相反行為の例にある譲渡価額の「低額」「高額」を逆にする。", "origin": "原資料　問67", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp class=\"source\">出典：参考資料7（1）\u003c/p>"}, {"id": "q68", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "業務の実態が仲介であっても、依頼者が希望すればFA契約として結ぶことができる。", "origin": "原資料　問68", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>契約の形は業務の実態に合わせる（遵守事項9）。実態が仲介なら、希望があってもFA契約にはできない。\u003c/p>\u003cp class=\"source\">出典：M&amp;A支援機関登録制度 遵守事項9\u003c/p>"}, {"id": "q69", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "譲り渡し側の経営者保証の扱いは、当事者がリスクを認識していない場合に限って、仲介者・FAが対応すればよい。", "origin": "原資料　問69", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>「認識の有無に関わらず対応するリスク」。保証の解除・移行は、譲り受け側の義務として最終契約に位置づける方向で調整する（努力義務では足りない）。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 p.97〜99\u003c/p>"}, {"id": "q70", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "クロージングの前提条件となる表明保証の正確性は、株式譲渡契約書サンプルでは「重要な点において真実かつ正確」、事業譲渡契約書サンプルでは「軽微な点の誤りは除く」とされている。", "origin": "原資料　問70", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>逆。株式譲渡は「軽微な点における誤りは除く」、事業譲渡は「重要な点において真実かつ正確」。\u003c/p>\u003cp class=\"source\">出典：参考資料7（4）（5）\u003c/p>"}, {"id": "q71", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "競業避止義務の期間は、株式譲渡契約書サンプルでは「本契約締結後○年間」、事業譲渡契約書サンプルでは「クロージング日以後○年間」と数え始める。", "origin": "原資料　問71", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp class=\"source\">出典：参考資料7（4）（5）\u003c/p>"}, {"id": "q72", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "補償の上限は、模試の解説では、株式譲渡契約書サンプルが「本譲渡価額の○%」、事業譲渡契約書サンプルが「合計損害額○○円」とされている。", "origin": "原資料　問72", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>\u003cspan class=\"warn\">要確認\u003c/span>手元のガイドライン第3版の参考資料では、株式譲渡も「合計損害額○○円」で、模試の解説と合わない。\u003c/p>\u003cp class=\"source\">出典：参考資料7（4）（5）、M&amp;A検定ドリルの解説\u003c/p>"}, {"id": "q73", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "株式譲渡契約書サンプルの別紙では、対象会社の従業員が反社会的勢力でないことは、役員と同じく、何の限定もつけずに保証する形で例示されている。", "origin": "原資料　問73", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>従業員は「甲の知る限り」という限定つき。限定がないのは対象会社と役員。\u003c/p>\u003cp class=\"source\">出典：参考資料7（4）別紙1（2）⑭\u003c/p>"}, {"id": "q74", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "株式譲渡契約書サンプルでは、秘密情報を「業界内での情報共有の仕組み」の運営主体に開示することが、秘密保持の例外として扱われている（模試の解説による）。", "origin": "原資料　問74", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>\u003cspan class=\"warn\">要確認\u003c/span>手元のガイドライン第3版の参考資料7（4）には、この例外が見当たらなかった。\u003c/p>\u003cp class=\"source\">出典：M&amp;A検定ドリルの解説（参考資料7（4）では未確認）\u003c/p>"}, {"id": "q75", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "スキルマップの倫理・行動規範45条では、取引が終わったあと、顧客との取り決めに応じて、情報の「返還」と「返還証明」が必要な場合もあるとされている。", "origin": "原資料　問75", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>45条の言葉は「破棄」と「破棄証明」。取引終了後も書類等の使用停止と適切な管理をする。\u003c/p>\u003cp class=\"source\">出典：スキルマップ 倫理・行動規範45条\u003c/p>"}, {"id": "q76", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "スキルマップの倫理・行動規範では、広告・営業のうそ・隠ぺいは22条、誹謗・中傷は29条、業務妨害は31条、顧客情報の取扱いは42条である。", "origin": "原資料　問76", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>「22＝広告のウソ」「29＝悪口」「31＝じゃま」「42＝顧客情報」「45＝取引が終わったあとも管理」。\u003c/p>\u003cp class=\"source\">出典：スキルマップ 倫理・行動規範\u003c/p>"}, {"id": "q77", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "仲介者は、早く契約をまとめるためなら、一方の当事者の代理人の立場に立って、譲渡額の交渉をしてもよい。", "origin": "原資料　問77", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>仲介者は両方に中立・公平でなければならず、一方の代理人として交渉してはいけない。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 p.101〜102、参考資料7（1）第1条\u003c/p>"}, {"id": "q78", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "令和3年10月に設立された自主規制団体は一般社団法人M&amp;A仲介協会で、この団体が置く窓口は「苦情相談窓口」である。", "origin": "原資料　問78", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>4規程は「りん・こん・こう・けい」（倫理・コンプライアンス・広告営業・契約重要事項説明）。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 p.77、p.84\u003c/p>"}, {"id": "q79", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "M&amp;A仲介協会が置く、仲介者による支援についての相談を受け付ける窓口は「情報提供受付窓口」である。", "origin": "原資料　問79", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>仲介協会の窓口は「苦情相談窓口」。「情報提供受付窓口」はM&amp;A支援機関登録制度の事務局の窓口。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 p.77、p.84\u003c/p>"}, {"id": "q80", "group": "s5", "groupTitle": "5. 倫理・契約書サンプル（29問）", "question": "競合する支援機関がいても、関係者を誹謗・中傷したり業務を妨害したりせず、自社の支援内容と手数料を事実に即して示す。", "origin": "原資料　問80", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp class=\"source\">出典：スキルマップ 倫理・行動規範\u003c/p>"}, {"id": "q81", "group": "s6", "groupTitle": "6. 計算ドリル（10問）", "question": "ある会社の当期純利益は500百万円、減価償却費は150百万円、借入金の元金返済は220百万円、棚卸資産の増加は90百万円であった。ほかに影響する項目はないものとして、当期の現預金は340百万円の増加である。", "origin": "原資料　問81", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>500＋150−220−90＝340百万円の増加。減価償却は足し、元金返済と棚卸資産の増加は引く。元金返済を引き忘れると560百万円になる。\u003c/p>\u003cp class=\"source\">出典：M&amp;A検定ドリルの解説\u003c/p>"}, {"id": "q82", "group": "s6", "groupTitle": "6. 計算ドリル（10問）", "question": "短期借入金70百万円、長期借入金210百万円、現金預金100百万円、非事業用有価証券45百万円、売掛金60百万円のとき、ネットデットは75百万円である。", "origin": "原資料　問82", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>正しくは135百万円。有利子負債 70＋210＝280、非事業資産 100＋45＝145、280−145＝135百万円。75百万円は、売掛金60百万円まで引いた誤り。売掛金は運転資本なので引かない。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 参考資料2\u003c/p>"}, {"id": "q83", "group": "s6", "groupTitle": "6. 計算ドリル（10問）", "question": "短期借入金40百万円、長期借入金60百万円、現金預金130百万円、非事業用有価証券25百万円、売掛金50百万円のとき、ネットキャッシュ55百万円である。", "origin": "原資料　問83", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>有利子負債 40＋60＝100、非事業資産 130＋25＝155、100−155＝−55百万円。マイナスなのでネットキャッシュ55百万円。売掛金は引かない。\u003c/p>\u003cp class=\"source\">出典：ガイドライン第3版 参考資料2\u003c/p>"}, {"id": "q84", "group": "s6", "groupTitle": "6. 計算ドリル（10問）", "question": "仕入は、各月とも仕入額の35%を当月に現金で払い、残り65%は買掛金として2か月後に払う。6月の仕入は1,000万円、7月は1,400万円、8月は1,800万円であった。資金繰り予定表における8月の仕入代金の支出合計は1,540万円である。", "origin": "原資料　問84", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>正しくは1,280万円。8月仕入の現金分 1,800×35%＝630万円、6月仕入の買掛金分 1,000×65%＝650万円、630＋650＝1,280万円。1,540万円は、7月仕入の買掛金分（1,400×65%＝910万円）を使った誤り。7月仕入の買掛金分は10月に払う。\u003c/p>\u003cp class=\"source\">出典：M&amp;A検定ドリルの解説\u003c/p>\u003cp class=\"conversionNote\">原文の補足：7月仕入分の2か月後は9月です。原文には10月とありますが、設問の正解（×）と8月支出額1,280万円には影響しません。\u003c/p>"}, {"id": "q85", "group": "s6", "groupTitle": "6. 計算ドリル（10問）", "question": "P社の純資産（簿価）は1,200百万円。財務DDで、土地の含み益200百万円、有価証券の含み損80百万円、簿外債務（未払残業代）50百万円が見つかった。含み損益はそれぞれ（1−実効税率30%）を掛けた額で反映し、簿外債務は税効果を考えない。調整後純資産は1,234百万円である。", "origin": "原資料　問85", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>含み益 200×0.7＝140、含み損 80×0.7＝56、1,200＋140−56−50＝1,234百万円。税効果を考えないと1,270百万円、簿外債務にも0.7を掛けると1,249百万円になる。\u003cspan class=\"warn\">要確認\u003c/span>ドリルの解説による。\u003c/p>\u003cp class=\"source\">出典：M&amp;A検定ドリルの解説\u003c/p>"}, {"id": "q86", "group": "s6", "groupTitle": "6. 計算ドリル（10問）", "question": "事業譲渡で、建物2,500万円、機械800万円、棚卸資産700万円、のれん1,500万円、土地3,000万円、売掛金500万円を一括で譲り渡した（金額は税抜き）。消費税及び地方消費税の額（税率10%）は400万円である。", "origin": "原資料　問86", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>正しくは550万円。のれんは課税なので、課税分は 2,500＋800＋700＋1,500＝5,500万円、5,500×10%＝550万円。400万円は、のれんを入れ忘れた誤り。土地と売掛金は非課税。\u003c/p>\u003cp class=\"source\">出典：国税庁 質疑応答事例「営業の譲渡をした場合の対価の額」\u003c/p>"}, {"id": "q87", "group": "s6", "groupTitle": "6. 計算ドリル（10問）", "question": "価額2億円の不動産の所有権が、吸収合併によって移ったときの登録免許税は80万円、吸収分割によって移ったときは400万円である。", "origin": "原資料　問87", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>合併 2億円×4/1000＝80万円、分割 2億円×20/1000＝400万円。「合併は4、分割は20」。\u003c/p>\u003cp class=\"source\">出典：登録免許税法 別表第一\u003c/p>"}, {"id": "q88", "group": "s6", "groupTitle": "6. 計算ドリル（10問）", "question": "対象会社の取締役だった丁は、役員としての勤続4年3か月で退任し、退職金1,200万円を受け取った。障害者になったことによる退職ではなく、ほかの退職手当等もない。丁の退職所得の金額は500万円である。", "origin": "原資料　問88", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>正しくは1,000万円。4年3か月 → 5年（切り上げ）。控除 40万円×5年＝200万円。役員等勤続5年以下なので特定役員退職手当等で、2分の1にしない。1,200−200＝1,000万円。500万円は2分の1を掛けた誤り。\u003c/p>\u003cp class=\"source\">出典：所得税法30条2項、同施行令69条2項\u003c/p>"}, {"id": "q89", "group": "s6", "groupTitle": "6. 計算ドリル（10問）", "question": "従業員として勤続22年3か月の戊が退職し、退職金2,000万円を受け取った。障害者になったことによる退職ではなく、ほかの退職手当等もない。戊の退職所得の金額は495万円である。", "origin": "原資料　問89", "correct": "o", "explanation": "\u003cdiv class=\"sign correct\">答え：○\u003c/div>\u003cp>22年3か月 → 23年（切り上げ）。控除 800万円＋70万円×（23−20）＝1,010万円。（2,000−1,010）×1/2＝495万円。役員ではないので2分の1がある。\u003c/p>\u003cp class=\"source\">出典：所得税法30条\u003c/p>"}, {"id": "q90", "group": "s6", "groupTitle": "6. 計算ドリル（10問）", "question": "X社とY社は2023年4月1日に、秘密保持契約書サンプルと同じ内容の秘密保持契約を結んだ。最初の有効期間の満了までに解約の申出はなく、その後2026年2月に、延長せずに終わらせるという申出があった。別段の定めはなく、期間は締結日を初日として数える。秘密保持義務が続く最後の日は2029年2月28日である。", "origin": "原資料　問90", "correct": "x", "explanation": "\u003cdiv class=\"sign wrong\">答え：×\u003c/div>\u003cp>正しくは2029年3月31日。2023年4月1日締結 → 有効期間2年で2025年3月31日満了 → 申出がないので1年延長し2026年3月31日満了 → 2026年2月の申出により2026年3月31日で終了 → そのあと3年で2029年3月31日。申出の日（2026年2月）から数えない。\u003c/p>\u003cp class=\"source\">出典：参考資料7（2）第1条・第3条\u003c/p>"}]</script>
+<script>
+const created = '作成　2026年12月24日 20時42分';
+'use strict';
+const $=id=>document.getElementById(id);
+const bank=JSON.parse($('bank').textContent), dict=Object.fromEntries(bank.map(q=>[q.id,q]));
+const ids=bank.map(q=>q.id);
+const groups=Object.fromEntries(bank.map(q=>[q.group,q.groupTitle.replace(/^\d+\.\s*/,'').replace(/（\d+問）$/,'')]));
+const labels={all:'全90問',wrong:'直近で間違えた問題',past:'一度でも間違えた問題',fresh:'まだ解いていない問題',right:'直近で正解した問題',single:'1問復習'};
+const storageKey='ma90.local.20261223.v2';
+const svg=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
+const sign=c=>c==='o'?'○':'×';
+const number=id=>Number(id.slice(1));
+const percent=(n,total)=>total?Math.round(n*100/total)+'%':'—';
+const format=t=>new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(t);
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const modeLabel=d=>(d.group?groups[d.group]+(d.mode==='all'?'':'・'):'')+(d.group&&d.mode==='all'?'':labels[d.mode]);
+const attempts=id=>state.history[id]||[];
+const isGood=(id,a)=>dict[id].correct===a;
+const deck=()=>state.extra||state.main;
+const current=d=>d.ids[d.at];
+const done=(d,id)=>own(d.done,id);
+const answer=(d,id)=>attempts(id)[d.done[id]-1].a;
+const openIds=d=>d.ids.filter(id=>!done(d,id));
+function stats(id){
+  const list=attempts(id), total=list.length, right=list.reduce((n,r)=>n+Number(isGood(id,r.a)),0);
+  return {total,right,wrong:total-right,last:!total?'fresh':isGood(id,list[total-1].a)?'right':'wrong'};
+}
+function subset(mode='all',group=''){
+  return ids.filter(id=>{
+    if(group && dict[id].group!==group)return false;
+    if(mode==='all')return true;
+    const s=stats(id);
+    return mode==='past'?s.wrong>0:s.last===mode;
+  });
+}
+function mixOrder(list,avoid){
+  const a=list.slice();
+  for(let i=a.length-1;i>0;--i){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  if(a.length>1 && a[0]===avoid){
+    const j=1+Math.floor(Math.random()*(a.length-1));
+    [a[0],a[j]]=[a[j],a[0]];
+  }
+  return a;
+}
+function makeDeck(mode,group,list,avoid){
+  return {mode,group,ids:mixOrder(list,avoid),at:0,done:{},end:false};
+}
+function emptyState(){
+  return {format:storageKey,history:{},main:makeDeck('all','',ids),extra:null};
+}
+function validate(raw){
+  const value=JSON.parse(raw);
+  const require=truth=>{if(!truth)throw Error('invalid data')};
+  require(isObj(value)&&value.format===storageKey&&isObj(value.history));
+  for(const [id,list] of Object.entries(value.history)){
+    require(own(dict,id)&&Array.isArray(list)&&list.length);
+    for(const item of list)require(isObj(item)&&['o','x'].includes(item.a)&&Number.isSafeInteger(item.t)&&item.t>0&&item.t<8640000000000000);
+  }
+  function verify(d,main){
+    require(isObj(d)&&typeof d.mode==='string'&&own(labels,d.mode)&&typeof d.group==='string'&&(d.group===''||own(groups,d.group)));
+    require(Array.isArray(d.ids)&&d.ids.length&&d.ids.length<=ids.length&&d.ids.every(id=>typeof id==='string'&&own(dict,id)&&(!d.group||dict[id].group===d.group))&&new Set(d.ids).size===d.ids.length);
+    require(!main||(d.mode==='all'&&!d.group&&d.ids.length===ids.length));
+    require(d.mode!=='single'||d.ids.length===1);
+    require(Number.isInteger(d.at)&&d.at>=0&&d.at<d.ids.length&&isObj(d.done)&&typeof d.end==='boolean');
+    for(const [id,index] of Object.entries(d.done)){
+      require(d.ids.includes(id)&&Number.isInteger(index)&&index>=1&&value.history[id]?.length>=index);
+    }
+    require(!d.end||!openIds(d).length);
+  }
+  verify(value.main,true);
+  if(value.extra!==null)verify(value.extra,false);
+  return value;
+}
+let state,guard=false,saveNo=0,noticeTimer,reading=false;
+const modal=$('modal');
+function toast(message){
+  clearTimeout(noticeTimer);
+  $('toast').textContent=message;
+  $('toast').hidden=false;
+  noticeTimer=setTimeout(()=>$('toast').hidden=true,2400);
+}
+function showSaveProblem(msg){
+  $('warning').textContent=msg;
+  $('warning').hidden=false;
+  $('saved').textContent=$('mobileSave').textContent='未保存';
+}
+function announceSaved(){
+  $('warning').hidden=true;
+  $('saved').innerHTML=svg('storage')+'この端末に保存済み';
+  $('mobileSave').innerHTML=svg('storage')+'保存済み';
+}
+async function save(){
+  if(guard)return;
+  const request=++saveNo;
+  $('saved').textContent=$('mobileSave').textContent='保存中…';
+  try{
+    const data=JSON.stringify(state);
+      localStorage.setItem(storageKey,data);
+      if(localStorage.getItem(storageKey)!==data)throw Error('write');
+    if(request===saveNo)announceSaved();
+  }catch{
+    if(request===saveNo)showSaveProblem('保存できませんでした。閉じる前に右上の「…」から学習記録を書き出してください。');
+  }
+}
+function init(){
+  try{
+    const raw=localStorage.getItem(storageKey);
+    if(raw==null){state=emptyState();save()}
+    else {state=validate(raw);announceSaved()}
+  }catch{
+    guard=true;state=emptyState();
+    showSaveProblem('保存済みの記録を読み込めません。元のデータを保護するため自動保存を停止しました。右上の「…」から記録を書き出すか、バックアップを読み込んでください。');
+  }
+  render();
+}
+function dialog(title,content){
+  $('dialogTitle').textContent=title;$('body').innerHTML=content;$('notesWrap').hidden=true;
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;
+}
+function confirmAction(title,desc,label,action,destructive=false){
+  dialog(title,'<p>'+desc+'</p><div class="actions"><button class="outline" id="cancel">キャンセル</button><button class="'+(destructive?'outline destructive':'dialogbtn')+'" id="accept">'+label+'</button></div>');
+  $('cancel').onclick=()=>modal.close();
+  $('accept').onclick=()=>{modal.close();action()};
+  $('cancel').focus();
+}
+function render(){
+  const d=deck(), id=current(d), q=dict[id], n=d.ids.length;
+  const left=openIds(d).length, solved=n-left;
+  const good=d.ids.filter(k=>done(d,k)&&isGood(k,answer(d,k))).length;
+  const bad=solved-good, mistakes=subset('wrong').length;
+  $('scopeLabel').textContent=modeLabel(d);
+  if(d.mode!=='all'||d.group){
+    $('scopeLabel').textContent=({wrong:'誤答復習',past:'過去の誤答',fresh:'未回答',right:'正解済み',single:'1問復習'})[d.mode]||({s1:'手続き',s2:'財務・会計',s3:'税務',s4:'法務・労務',s5:'倫理・契約',s6:'計算'})[d.group];
+  }
+  $('scope').title='出題範囲を選ぶ　'+modeLabel(d);
+  $('wrongN').textContent=mistakes;
+  $('retry').disabled=!mistakes;
+  $('retry').title='全分野から直近で間違えた問題を復習';
+  $('mix').disabled=left<2;
+  $('mix').title=left<2?'未回答が2問以上あるときに使えます':'未回答の'+left+'問を並べ替える';
+  $('order').disabled=n<2||d.ids.every((k,i,a)=>!i||number(a[i-1])<number(k));
+  $('aux').hidden=!state.extra;
+  $('aux').lastElementChild.textContent='全90問の進み具合を保持';
+  $('percent').textContent=solved+' / '+n+' 問';
+  const bars=document.querySelectorAll('.scale i');
+  bars[0].style.width=good*100/n+'%';bars[1].style.width=bad*100/n+'%';
+  const counter=(label,count,cls)=>'<div><span>'+label+'</span><b class="'+cls+'">'+count+'</b></div>';
+  document.querySelector('#progress .counter').innerHTML=counter('正解',good,'green')+counter('不正解',bad,'red')+counter('正答率',percent(good,solved),'');
+  $('grid').innerHTML=d.ids.map((k,i)=>{
+    const result=done(d,k)?isGood(k,answer(d,k))?'ok':'bad':'';
+    const name=(i+1)+'問目（元の問'+number(k)+'） '+({ok:'正解',bad:'不正解','':'未回答'})[result];
+    return '<button type="button" data-id="'+k+'" data-pos="'+i+'" aria-label="'+name+'" title="'+name+'" aria-current="'+(!d.end&&i===d.at)+'" class="'+result+'">'+(i+1)+'</button>';
+  }).join('');
+  $('blank').disabled=!left;
+  $('blank').innerHTML=left?'次の未回答へ':'全問回答済み'+svg('check');
+  $('exercise').hidden=d.end;$('finished').hidden=!d.end;
+  $('mini').hidden=d.end;
+  if(d.end){
+    $('finished').innerHTML='<h2>'+n+'問の演習が終わりました</h2><p class="score">'+percent(good,n)+'</p><p>正解 '+good+'問　／　不正解 '+bad+'問</p><div class="stack">'+
+      (bad?'<button class="primary" id="redoRound">今回の間違い '+bad+'問を解き直す</button>':'')+
+      '<button class="'+(bad?'outline':'primary')+'" id="again">同じ'+n+'問をもう一度解く</button>'+
+      '<button id="showHistory">学習記録を見る</button></div>';
+    if(bad)$('redoRound').onclick=()=>start('wrong',d.group,d.ids.filter(k=>!isGood(k,answer(d,k))));
+    $('again').onclick=repeat;
+    $('showHistory').onclick=()=>switchView(true);
+    return;
+  }
+  const answered=done(d,id), picked=answered?answer(d,id):null;
+  $('qNumber').textContent='Q'+String(d.at+1).padStart(2,'0');
+  $('qTotal').textContent='/ '+n;
+  $('originId').textContent='元の問'+number(id);
+  $('category').textContent=groups[q.group];
+  $('prompt').innerHTML=q.question;
+  for(const button of document.querySelectorAll('[data-choice]')){
+    button.disabled=answered;
+    button.setAttribute('aria-pressed',String(button.dataset.choice===picked));
+  }
+  $('feedback').hidden=!answered;
+  $('feedback').innerHTML='';
+  if(answered){
+    const correct=isGood(id,picked), s=stats(id);
+    $('feedback').innerHTML='<div class="verdict"><span class="'+(correct?'ok':'bad')+'">'+(correct?'正解':'不正解')+'</span><span>正答は '+sign(q.correct)+'</span><span class="sub">あなたの回答　'+sign(picked)+'</span></div>'+
+      q.explanation+'<p class="source" id="orig"></p><p class="sub">この問題の累計　正解 '+s.right+'回　不正解 '+s.wrong+'回　正答率 '+percent(s.right,s.total)+'</p>';
+    $('orig').remove();
+  }
+  $('prev').disabled=d.at===0;
+  $('next').disabled=!answered&&left===1;
+  $('next').classList.toggle('active',answered);
+  $('next').innerHTML=(!left?'結果を見る':answered?'次の問題':'あとで解く');
+}
+function update(move=false){
+  $('toast').hidden=true;save();render();
+  if(move){window.scrollTo(0,0);if(!deck().end)$('prompt').focus({preventScroll:true})}
+}
+function choose(choice){
+  const d=deck(), id=current(d);
+  if(d.end||done(d,id)||reading||modal.open)return;
+  $('toast').hidden=true;
+  if(!own(state.history,id))state.history[id]=[];
+  d.done[id]=state.history[id].push({a:choice,t:Date.now()});
+  update();
+  $('next').focus({preventScroll:true});
+  const bottom=$('next').getBoundingClientRect().bottom;
+  if(bottom>window.innerHeight-12)window.scrollBy(0,Math.min(bottom-window.innerHeight+18,Math.max(0,$('answers').getBoundingClientRect().top-12)));
+}
+function go(at){
+  const d=deck();
+  if(at<0||at>=d.ids.length)return;
+  d.at=at;d.end=false;update(true);
+}
+function advance(){
+  const d=deck();
+  if(d.end)return;
+  for(let i=1;i<=d.ids.length;i++){
+    const index=(d.at+i)%d.ids.length;
+    if(!done(d,d.ids[index])){go(index);return}
+  }
+  d.end=true;update(true);
+}
+function shuffleOpen(){
+  const d=deck(),list=openIds(d);
+  if(list.length<2)return;
+  const wasOpen=!done(d,current(d));
+  const reordered=mixOrder(list,list[0]);
+  let i=0;
+  const order=d.ids.map(id=>done(d,id)?id:reordered[i++]);
+  if(wasOpen&&order[d.at]===current(d)){
+    const j=order.findIndex((k,i)=>i!==d.at&&!done(d,k));
+    [order[d.at],order[j]]=[order[j],order[d.at]];
+  }
+  d.ids=order;
+  if(!wasOpen)d.at=d.ids.findIndex(k=>!done(d,k));
+  update(true);toast('未回答の'+list.length+'問をシャッフルしました');
+}
+function inOrder(){
+  const d=deck();
+  d.ids.sort((a,b)=>number(a)-number(b));
+  d.at=Math.max(0,d.ids.findIndex(k=>!done(d,k)));
+  update(true);toast('元の問題番号順に並べました');
+}
+function start(mode,group='',list=subset(mode,group)){
+  if(!list.length)return;
+  const next=makeDeck(mode,group,list,current(deck()));
+  if(mode==='all'&&!group&&list.length===ids.length){state.main=next;state.extra=null}
+  else state.extra=next;
+  modal.close();switchView(false);update(true);
+}
+function repeat(){
+  const d=deck();
+  function reset(){start(d.mode,d.group,d.ids)}
+  if(d.end)reset();
+  else confirmAction('新しい順番で解き直す','この'+d.ids.length+'問をシャッフルして、最初から出題します。これまでの正誤は学習記録に残ります。','解き直す',reset);
+}
+function home(){
+  state.extra=null;modal.close();switchView(false);update(true);
+}
+function scopeMenu(){
+  const item=(id,name,count,current=false)=>'<button data-scope="'+id+'" class="'+(current?'current':'')+'" '+(!count?'disabled':'')+'>'+name+'<span>'+count+'問</span></button>';
+  let html='<div class="choices">'+item('home',state.extra?'全90問の続きへ':'全分野',ids.length,!state.extra);
+  for(const m of ['wrong','past','fresh'])html+=item(m,labels[m],subset(m).length);
+  html+='<h3>分野別に解く</h3>';
+  for(const g of Object.keys(groups))html+=item(g,groups[g],subset('all',g).length);
+  dialog('出題範囲を選ぶ',html+'</div><p class="desc">全90問の進み具合は、分野別の演習や復習中も残ります。復習の対象は開始時の記録で決まります。</p>');
+  document.querySelectorAll('[data-scope]').forEach(el=>el.onclick=()=>{
+    const key=el.dataset.scope;
+    if(key==='home')home();else if(own(groups,key))start('all',key);else start(key);
+  });
+}
+function switchView(show){
+  $('toast').hidden=true;
+  reading=show;
+  $('history').setAttribute('aria-pressed',String(show));
+  $('practice').setAttribute('aria-pressed',String(!show));
+  $('records').hidden=!show;
+  $('quiz').hidden=show;
+  if(show)historyView();else render();
+  window.scrollTo(0,0);
+}
+function historyView(){
+  const results=ids.map(stats);
+  const total=results.reduce((sum,r)=>sum+r.total,0), good=results.reduce((sum,r)=>sum+r.right,0);
+  const count=results.filter(r=>r.total>0).length;
+  $('overview').innerHTML='<div class="counter"><div><span>累計回答</span><b>'+total+'</b></div>'+
+    '<div><span>正解</span><b class="green">'+good+'</b></div><div><span>不正解</span><b class="red">'+(total-good)+'</b></div>'+
+    '<div><span>正答率</span><b>'+percent(good,total)+'</b></div></div><div class="sub"><span>全90問のうち '+count+'問に回答。</span> <span>復習も累計に含みます。</span></div>';
+  const filter=$('filter').value||'all',subject=$('subject').value;
+  $('subject').replaceChildren(new Option('全分野',''),...Object.entries(groups).map(([k,v])=>new Option(v,k)));
+  $('subject').value=subject;
+  $('filter').replaceChildren(...['all','wrong','past','fresh','right'].map(m=>new Option((m==='all'?'すべて':labels[m])+'（'+subset(m,subject).length+'問）',m)));
+  $('filter').value=filter;
+  const list=subset(filter,subject);
+  $('useFilter').disabled=!list.length;
+  $('useFilter').textContent=(list.length?list.length+'問':'この範囲')+'を解く';
+  $('rows').innerHTML=list.length?list.map(id=>{
+    const s=stats(id);
+    const status=s.last==='fresh'?'未回答':s.last==='wrong'?'前回 不正解':'前回 正解';
+    return '<details data-log="'+id+'"><summary><strong>問'+number(id)+'</strong><span class="excerpt">'+dict[id].question+'</span><small>正解 '+s.right+'回　不正解 '+s.wrong+'回</small><b class="'+(s.last==='fresh'?'':s.last==='wrong'?'bad':'ok')+'">'+status+'</b>'+svg('chevron')+'</summary><div class="detail"></div></details>';
+  }).join(''):'<div class="empty">この条件に当てはまる問題はありません。</div>';
+  document.querySelectorAll('[data-log]').forEach(el=>{
+    el.ontoggle=()=>{
+      if(!el.open)return;
+      const id=el.dataset.log,q=dict[id],s=stats(id);
+      const detail=el.querySelector('.detail');
+      detail.innerHTML='<div class="desc">'+groups[q.group]+'</div>'+
+        (s.total?'<div class="log">'+[...attempts(id)].reverse().map(item=>'<p>'+format(item.t)+'　回答 '+sign(item.a)+'　<span class="'+(isGood(id,item.a)?'green">正解':'red">不正解')+'</span></p>').join('')+'</div><h3>正答は '+sign(q.correct)+'　／　正答率 '+percent(s.right,s.total)+'</h3>'+q.explanation:'')+
+        '<button class="outline" style="margin-top:12px">この問題を解く</button>';
+      detail.querySelector('button').onclick=()=>start('single','',[id]);
+    }
+  });
+}
+function fullHistoryPractice(){
+  const mode=$('filter').value,group=$('subject').value;
+  if(mode==='all'&&!group){
+    confirmAction('全90問を最初から解く','全90問の出題順と進み具合が新しくなります。これまでの学習記録は残ります。','始める',()=>start('all'));
+  }else start(mode,group);
+}
+async function exportData(){
+  modal.close();
+  const raw=JSON.stringify(state);
+  try{
+      const a=document.createElement('a');
+      const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+      a.href=url;a.download='中小M&A検定_学習記録.json';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      toast('学習記録のダウンロードを開始しました');
+  }catch{toast('書き出せませんでした。保存先を変えてお試しください。')}
+}
+function importData(raw){
+  let incoming;
+  try{incoming=validate(raw)}catch{toast('このファイルは読み込めません。学習記録は変更していません。');return}
+  const count=Object.values(incoming.history).reduce((n,l)=>n+l.length,0);
+  confirmAction('学習記録を読み込む','現在の学習記録と出題順を、選んだファイルの内容（累計回答 '+count+'回）に置き換えます。','読み込む',()=>{
+    guard=false;state=incoming;switchView(false);update(true);toast('学習記録を読み込みました');
+  });
+}
+async function loadFile(){
+  modal.close();
+    $('upload').value='';$('upload').click();
+}
+function settings(){
+  dialog('設定・バックアップ','<div class="choices"><button id="export">学習記録を書き出す<span>JSON</span></button><button id="import">学習記録を読み込む<span>JSON</span></button>'+
+  '<button id="tips">使い方・ホーム画面への追加</button><button id="reset" class="destructive">学習記録をすべて消去</button></div>'+
+  '<p class="desc">'+'学習記録はこの端末に保存します。機種変更やブラウザのデータ削除の前に書き出してください。'+' 履歴の自動同期はありません。</p>'+
+  '<h3>中小M&amp;A検定　○×演習</h3><p class="desc">'+created+'<br>法令の試験基準日　令和8年3月31日（原資料の記載）</p>');
+  $('export').onclick=exportData;$('import').onclick=loadFile;
+  $('tips').onclick=()=>dialog('使い方','<h3>ホーム画面への追加</h3><p>iPhoneのSafariでは「共有」から「ホーム画面に追加」を選び、「Webアプリとして開く」をオンにして追加します。AndroidのChromeではメニューからアプリをインストールできます。</p><p>追加したらアイコンから開いて解き始めてください。下部に「オフライン準備完了」と出るまで通信をつないでください。</p><h3>演習</h3><p>最初は全90問をシャッフルして出題します。○は O キー、×は X キーでも回答できます。右矢印で次の未回答へ、左矢印で前の問題へ移動します。</p><h3>並べ替え</h3><p>「シャッフル」は未回答の順番だけを変えます。「元の番号順にする」で問題番号順に戻せます。「もう一度解く」は履歴を残して全問を解き直します。</p><h3>復習と記録</h3><p>左上の出題範囲から分野を選べます。「間違いを復習」は、各問の直近の回答が不正解だった問題を出します。正解すると次の復習から外れます。</p><p>「今回の進み具合」はその回だけの結果です。別の演習を始めても全90問の進み具合を残します。復習と分野別演習の途中経過は、新しい演習を始めると入れ替わります。各回の回答はすべて「学習記録」に残ります。</p>');
+  $('reset').disabled=guard;
+  $('reset').onclick=()=>confirmAction('すべての学習記録を消去','正解・不正解の履歴と途中の演習をすべて消去します。この操作は取り消せません。出題順を変えるだけなら「シャッフル」をお使いください。','すべて消去',()=>{
+    state=emptyState();switchView(false);update(true);toast('学習記録を消去しました');
+  },true);
+}
+$('upload').onchange=async e=>{
+  if(e.target.files.length)try{importData(await e.target.files[0].text())}catch{toast('ファイルを開けませんでした。')}
+};
+$('close').onclick=()=>modal.close();
+$('options').onclick=settings;
+$('notesButton').onclick=()=>{dialog('原資料の要確認一覧','<p>以下は原資料の記載です。</p>');$('notesWrap').hidden=false};
+$('scope').onclick=scopeMenu;
+$('retry').onclick=()=>start('wrong');
+$('mix').onclick=shuffleOpen;
+$('order').onclick=inOrder;
+$('restart').onclick=repeat;
+$('goHome').onclick=home;
+$('prev').onclick=()=>go(deck().at-1);
+$('next').onclick=advance;
+$('blank').onclick=advance;
+$('grid').onclick=e=>{const btn=e.target.closest('[data-pos]');if(btn)go(Number(btn.dataset.pos))};
+document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>choose(b.dataset.choice));
+$('history').onclick=()=>switchView(true);
+$('practice').onclick=$('back').onclick=()=>switchView(false);
+$('subject').onchange=$('filter').onchange=historyView;
+$('useFilter').onclick=fullHistoryPractice;
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||e.isComposing||modal.open||reading||deck().end)return;
+  const key=e.key.toLowerCase();
+  if(key==='o'||key==='x')choose(key);
+  else if(key==='arrowright')$('next').click();
+  else if(key==='arrowleft')$('prev').click();
+  else return;
+  e.preventDefault();
+});
+init();
+window.addEventListener('storage',e=>{
+  if(e.key!==storageKey||!e.newValue||guard||!$('warning').hidden)return;
+  try{
+    const latest=validate(localStorage.getItem(storageKey));
+    state=latest;
+    if(modal.open)modal.close();
+    if(reading)historyView();else render();
+    announceSaved();
+  }catch{showSaveProblem('別の画面で変更した記録を読み込めませんでした。いまの記録を書き出してください。');guard=true}
+});
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+    .then(reg=>reg&&navigator.serviceWorker.ready)
+    .then(reg=>{if(reg?.active)$('offline').textContent='オフライン準備完了'})
+    .catch(()=>{$('offline').textContent='オンラインで利用中'});
+}
+
+</script></body></html>
